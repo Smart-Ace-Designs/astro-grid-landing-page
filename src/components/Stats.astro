@@ -1,0 +1,9 @@
+---
+import StatCard from "./StatCard.astro";
+
+import stats from "@/data/stats";
+---
+
+<section>
+  {stats.map((stat) => <StatCard stat={stat} />)}
+</section>

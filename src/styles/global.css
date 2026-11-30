@@ -1,1 +1,17 @@
 @import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter);
+}
+
+@theme {
+  --color-theme-white: hsl(0, 0%, 100%);
+  --color-theme-blue-200: hsl(224, 100%, 95%);
+  --color-theme-blue-400: hsl(220, 100%, 64%);
+  --color-theme-blue-600: hsl(228, 100%, 60%);
+  --color-theme-blue-700: hsl(228, 99%, 58%);
+  --color-theme-overlay: hsl(0 0% 0% / 25%);
+
+  /* Override base text size: 17px */
+  --text-base: 1.0625rem;
+}

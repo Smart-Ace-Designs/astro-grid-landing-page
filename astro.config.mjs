@@ -1,5 +1,5 @@
 // @ts-check
-import { defineConfig } from "astro/config";
+import { defineConfig, fontProviders } from "astro/config";
 
 import tailwindcss from "@tailwindcss/vite";
 
@@ -16,4 +16,13 @@ export default defineConfig({
       ],
     },
   },
+  fonts: [
+    {
+      name: "Inter",
+      provider: fontProviders.google(),
+      cssVariable: "--font-inter",
+      weights: [400, 500],
+      styles: ["normal"],
+    },
+  ],
 });

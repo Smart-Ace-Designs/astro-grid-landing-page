@@ -4,6 +4,6 @@ import StatCard from "./StatCard.astro";
 import stats from "@/data/stats";
 ---
 
-<section>
+<section class="grid grid-cols-2">
   {stats.map((stat) => <StatCard stat={stat} />)}
 </section>

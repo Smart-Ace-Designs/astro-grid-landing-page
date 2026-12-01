@@ -1,9 +1,9 @@
 import type { SvgComponent } from "astro/types";
 
-import ArrowRight from "@/components/icons/ArrowRight.astro";
-import Plus from "@/components/icons/Plus.astro";
-import Sparkle from "@/components/icons/Sparkle.astro";
-import Trending from "@/components/icons/Trending.astro";
+import ArrowRight from "@/assets/icon-arrow-right.svg";
+import Plus from "@/assets/icon-plus.svg";
+import Sparkle from "@/assets/icon-sparkle.svg";
+import Trending from "@/assets/icon-trending-up.svg";
 
 export interface Stat {
   title: string;

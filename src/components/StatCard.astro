@@ -9,9 +9,10 @@ const {
 } = Astro.props;
 ---
 
-<div>
-  <Icon />
-  <h2>{title}</h2>
-  <p>{value}</p>
-  <p>{description}</p>
+<div class="flex flex-col justify-between border-b border-l-2 border-theme-blue-400 p-8">
+  <p class="flex items-center justify-between text-4xl"><Icon />{value}</p>
+  <div>
+    <h2>{title}</h2>
+    <p class="text-sm text-theme-blue-200">{description}</p>
+  </div>
 </div>

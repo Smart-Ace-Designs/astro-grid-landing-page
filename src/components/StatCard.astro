@@ -5,13 +5,13 @@ interface Props {
   stat: Stat;
 }
 const {
-  stat: { title, description, count, icon: Icon },
+  stat: { title, description, value, icon: Icon },
 } = Astro.props;
 ---
 
 <div>
   <Icon />
   <h2>{title}</h2>
-  <p>{count}</p>
+  <p>{value}</p>
   <p>{description}</p>
 </div>

@@ -1,5 +1,14 @@
 ---
+import DesktopMenu from "@/components/DesktopMenu.astro";
 import Menu from "@/assets/icon-menu.svg";
+
+const navLinks = [
+  { label: "About", href: `${import.meta.env.BASE_URL}` },
+  { label: "Our Work", href: `${import.meta.env.BASE_URL}` },
+  { label: "Partners", href: `${import.meta.env.BASE_URL}` },
+  { label: "Annual Report", href: `${import.meta.env.BASE_URL}` },
+  { label: "Donate", href: `${import.meta.env.BASE_URL}` },
+];
 ---
 
 <header
@@ -7,7 +16,10 @@ import Menu from "@/assets/icon-menu.svg";
 >
   <div class="flex items-center gap-x-1">
     <div class="size-2.5 rounded-full bg-theme-white"></div>
-    <a href="/">Bridge Collective</a>
+    <a href={import.meta.env.BASE_URL}>Bridge Collective</a>
   </div>
-  <Menu />
+  <button type="button" class="cursor-pointer">
+    <Menu />
+  </button>
+  <DesktopMenu links={navLinks} />
 </header>

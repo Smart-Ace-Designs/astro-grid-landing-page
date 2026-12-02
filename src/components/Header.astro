@@ -18,8 +18,15 @@ const navLinks = [
     <div class="size-2.5 rounded-full bg-theme-white"></div>
     <a href={import.meta.env.BASE_URL}>Bridge Collective</a>
   </div>
-  <button type="button" class="cursor-pointer">
+  <button
+    type="button"
+    data-desktop-menu-open
+    aria-label="Open menu"
+    aria-expanded="false"
+    aria-controls="desktop-menu"
+    class="cursor-pointer"
+  >
     <Menu />
   </button>
-  <DesktopMenu links={navLinks} />
+  <!-- <DesktopMenu links={navLinks} /> -->
 </header>

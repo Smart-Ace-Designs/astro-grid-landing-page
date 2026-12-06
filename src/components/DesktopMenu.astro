@@ -21,16 +21,16 @@ const { links } = Astro.props;
   id="desktop-menu"
   aria-label="Desktop navigation"
   aria-hidden="true"
-  class="fixed inset-y-0 right-0 z-40 hidden w-[28%] min-w-72 translate-x-full flex-col border-t border-theme-blue-400 bg-theme-blue-700 px-12 py-32 text-theme-white transition-transform duration-300 ease-out motion-reduce:transition-none lg:flex"
+  class="fixed inset-y-0 right-0 z-40 hidden w-[28%] min-w-72 translate-x-full flex-col border-t border-theme-blue-400 bg-theme-blue-700 px-8 py-32 text-theme-white transition-transform duration-300 ease-out motion-reduce:transition-none lg:flex"
 >
   <nav class="text-right">
-    <ul class="flex flex-col gap-y-4 text-3xl font-medium tracking-tight">
+    <ul class="flex flex-col gap-y-3 text-3xl font-medium tracking-tight">
       {
         links.map((link) => (
           <li>
             <a
               href={link.href}
-              class="inline-block text-theme-blue-200 transition-colors hover:text-theme-white"
+              class="inline-block border-b-2 border-transparent text-theme-white transition-colors duration-300 hover:border-theme-white"
             >
               {link.label}
             </a>

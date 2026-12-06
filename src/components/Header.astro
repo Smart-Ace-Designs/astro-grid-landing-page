@@ -13,7 +13,7 @@ const navLinks = [
 ---
 
 <header
-  class="flex h-8 items-center justify-between border-b border-theme-blue-400 px-8 py-9 text-sm lg:border-b-2 lg:px-12"
+  class="sticky top-0 z-50 flex h-8 items-center justify-between border-b border-theme-blue-400 bg-theme-blue-700 px-8 py-9 text-sm lg:border-b-2 lg:px-12"
 >
   <div class="flex items-center gap-x-1">
     <div class="size-2.5 rounded-full bg-theme-white"></div>
@@ -30,5 +30,5 @@ const navLinks = [
     <Menu data-icon-open />
     <Close class="hidden" data-icon-close />
   </button>
-  <DesktopMenu links={navLinks} />
 </header>
+<DesktopMenu links={navLinks} />

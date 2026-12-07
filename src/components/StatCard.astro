@@ -5,14 +5,20 @@ interface Props {
   stat: Stat;
 }
 const {
-  stat: { title, description, value, icon: Icon },
+  stat: { title, description, value, unit, icon: Icon },
 } = Astro.props;
 ---
 
 <div
   class="flex aspect-square flex-col justify-between border-b border-theme-blue-400 p-6 hover:cursor-pointer hover:bg-theme-blue-600 sm:border-l-2 lg:aspect-auto lg:p-8"
 >
-  <p class="flex items-center justify-between text-4xl"><Icon />{value}</p>
+  <p class="flex items-center justify-between text-4xl">
+    <Icon />
+    <span>
+      {value}
+      <span>{unit}</span>
+    </span>
+  </p>
   <div>
     <p>{title}</p>
     <p class="text-sm text-theme-blue-200">{description}</p>

@@ -11,14 +11,14 @@ const { links } = Astro.props;
 ---
 
 <div
-  data-desktop-menu-backdrop
+  data-menu-backdrop
   class="pointer-events-none fixed inset-0 z-30 hidden h-full bg-theme-overlay opacity-0 transition-opacity duration-300 lg:block"
   aria-hidden="true"
 >
 </div>
 
 <div
-  id="desktop-menu"
+  id="menu"
   aria-label="Desktop navigation"
   aria-hidden="true"
   class="fixed inset-y-0 right-0 z-40 hidden w-[28%] min-w-72 translate-x-full flex-col border-t border-theme-blue-400 bg-theme-blue-700 px-8 py-32 text-theme-white transition-transform duration-300 ease-out motion-reduce:transition-none lg:flex"
@@ -43,14 +43,14 @@ const { links } = Astro.props;
 
 <script>
   function setMenuState(isOpen: boolean) {
-    const openBtn = document.querySelector<HTMLButtonElement>("[data-desktop-menu-open]");
-    const drawer = document.getElementById("desktop-menu");
-    const backdrop = document.querySelector<HTMLElement>("[data-desktop-menu-backdrop]");
+    const openBtn = document.querySelector<HTMLButtonElement>("[data-menu-open]");
+    const menu = document.getElementById("menu");
+    const backdrop = document.querySelector<HTMLElement>("[data-menu-backdrop]");
 
-    if (!drawer || !openBtn) return;
+    if (!menu || !openBtn) return;
 
-    drawer.classList.toggle("translate-x-full", !isOpen);
-    drawer.setAttribute("aria-hidden", String(!isOpen));
+    menu.classList.toggle("translate-x-full", !isOpen);
+    menu.setAttribute("aria-hidden", String(!isOpen));
     openBtn.setAttribute("aria-expanded", String(isOpen));
 
     openBtn.querySelector("[data-icon-open]")?.classList.toggle("hidden", isOpen);
@@ -67,12 +67,12 @@ const { links } = Astro.props;
   }
 
   function initDesktopMenu() {
-    const openBtn = document.querySelector<HTMLButtonElement>("[data-desktop-menu-open]");
-    const drawer = document.getElementById("desktop-menu");
-    const backdrop = document.querySelector<HTMLElement>("[data-desktop-menu-backdrop]");
+    const openBtn = document.querySelector<HTMLButtonElement>("[data-menu-open]");
+    const menu = document.getElementById("menu");
+    const backdrop = document.querySelector<HTMLElement>("[data-menu-backdrop]");
 
     const toggle = () => {
-      const isCurrentlyOpen = drawer?.getAttribute("aria-hidden") === "false";
+      const isCurrentlyOpen = menu?.getAttribute("aria-hidden") === "false";
       setMenuState(!isCurrentlyOpen);
     };
 
@@ -83,8 +83,8 @@ const { links } = Astro.props;
   document.addEventListener("astro:page-load", initDesktopMenu);
 
   document.addEventListener("keydown", (e) => {
-    const drawer = document.getElementById("desktop-menu");
-    if (e.key === "Escape" && drawer?.getAttribute("aria-hidden") === "false") {
+    const menu = document.getElementById("menu");
+    if (e.key === "Escape" && menu?.getAttribute("aria-hidden") === "false") {
       setMenuState(false);
     }
   });

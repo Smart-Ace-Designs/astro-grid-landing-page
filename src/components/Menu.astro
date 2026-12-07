@@ -19,8 +19,8 @@ const { links } = Astro.props;
 
 <div
   id="menu"
+  inert
   aria-label="Navigation menu"
-  aria-hidden="true"
   class="fixed inset-y-0 right-0 z-40 hidden w-[28%] min-w-72 translate-x-full flex-col border-t border-theme-blue-400 bg-theme-blue-700 px-8 py-32 text-theme-white transition-transform duration-300 ease-out motion-reduce:transition-none lg:flex"
 >
   <nav class="text-right">
@@ -50,8 +50,9 @@ const { links } = Astro.props;
     if (!menu || !openBtn) return;
 
     menu.classList.toggle("translate-x-full", !isOpen);
-    menu.setAttribute("aria-hidden", String(!isOpen));
+    menu.inert = !isOpen;
     openBtn.setAttribute("aria-expanded", String(isOpen));
+    openBtn.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
 
     openBtn.querySelector("[data-icon-open]")?.classList.toggle("hidden", isOpen);
     openBtn.querySelector("[data-icon-close]")?.classList.toggle("hidden", !isOpen);
@@ -72,7 +73,7 @@ const { links } = Astro.props;
     const backdrop = document.querySelector<HTMLElement>("[data-menu-backdrop]");
 
     const toggle = () => {
-      const isCurrentlyOpen = menu?.getAttribute("aria-hidden") === "false";
+      const isCurrentlyOpen = !menu?.inert;
       setMenuState(!isCurrentlyOpen);
     };
 
@@ -84,7 +85,7 @@ const { links } = Astro.props;
 
   document.addEventListener("keydown", (e) => {
     const menu = document.getElementById("menu");
-    if (e.key === "Escape" && menu?.getAttribute("aria-hidden") === "false") {
+    if (e.key === "Escape" && menu && !menu.inert) {
       setMenuState(false);
     }
   });

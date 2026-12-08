@@ -21,9 +21,9 @@ const { links } = Astro.props;
   id="menu"
   inert
   aria-label="Navigation menu"
-  class="fixed inset-y-0 right-0 z-40 hidden w-[28%] min-w-72 translate-x-full flex-col border-t border-theme-blue-400 bg-theme-blue-700 px-8 py-32 text-theme-white transition-transform duration-300 ease-out motion-reduce:transition-none lg:flex"
+  class="fixed inset-y-0 right-0 z-40 flex w-full min-w-72 translate-x-full flex-col border-t border-theme-blue-400 bg-theme-blue-700 px-8 py-32 text-theme-white transition-transform duration-300 ease-out motion-reduce:transition-none md:w-[28%]"
 >
-  <nav class="text-right">
+  <nav class="text-center md:text-right">
     <ul class="flex flex-col gap-y-3 text-3xl font-medium tracking-tight">
       {
         links.map((link) => (
